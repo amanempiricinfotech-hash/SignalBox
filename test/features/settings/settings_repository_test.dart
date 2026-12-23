@@ -52,10 +52,11 @@ void main() {
     expect(repository.load().dailySummaryEnabled, isTrue);
   });
 
-  test('saveRetentionDays writes to the shared preference key', () async {
+  test('retention days survives a reload', () async {
     final prefs = await SharedPreferences.getInstance();
     await repository.saveRetentionDays(90);
     expect(prefs.getInt(PrefKeys.retentionDays), 90);
+    expect(repository.load().retentionDays, 90);
   });
 
   test('clearAll resets everything to defaults', () async {
